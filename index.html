@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Força e Carinho</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #ff4da6; /* fundo rosa */
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: rgba(0,0,0,0.15); /* leve contraste pro texto */
+      padding: 20px;
+      border-radius: 20px;
+      max-width: 400px;  /* caixa menor */
+      width: 90%;
+      box-shadow: 0 0 15px #0ff, 0 0 25px #0ff;
+    }
+
+    .foto {
+      width: 160px;   /* foto menor */
+      height: auto;
+      border-radius: 15px;
+      margin-bottom: 15px;
+      box-shadow: none; /* remove bordas pretas/neon */
+    }
+
+    h1, p, .footer, #frase {
+      color: #0ff; /* ciano neon */
+      text-shadow: 
+        0 0 5px #0ff,
+        0 0 10px #0ff,
+        0 0 20px #0ff,
+        0 0 40px #0ff;
+    }
+
+    h1 {
+      font-size: 1.7em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1em;
+      line-height: 1.4;
+    }
+
+    .heart {
+      font-size: 2em;
+      margin: 12px 0;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    #frase {
+      font-size: 1.1em;
+      margin-top: 15px;
+      font-style: italic;
+      transition: opacity 0.6s ease-in-out;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 7px 16px;
+      font-size: 0.9em;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #0ff;
+      color: #000;
+      font-weight: bold;
+      box-shadow: 0 0 8px #0ff, 0 0 15px #0ff;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .footer {
+      margin-top: 18px;
+      font-size: 0.85em;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="foto.jpg" alt="Foto" class="foto">
+
+    <h1>Você é incrível Deusa Grega!</h1>
+    <div class="heart">❤️</div>
+    <p>
+      Estou muito feliz que a sua cirurgia deu tudo certo.  
+      Você é uma pessoa muito forte e inspiradora.  
+      Nunca se esqueça do quanto eu te amo bibi linda  
+    </p>
+
+    <div id="frase">Η καμήλα σε αγαπά αγάπη μου, είμαι πολύ χαρούμενος που είσαι καλά</div>
+    <button onclick="traduzir()">Traduzir</button>
+
+    <div class="footer">
+      Feito com amor e carinho pelo seu melhor amigo lindo e maravilhoso que te ama muito 
+    </div>
+  </div>
+
+  <script>
+    let traduzido = false;
+    function traduzir() {
+      const frase = document.getElementById("frase");
+      frase.style.opacity = 0;
+      setTimeout(() => {
+        if (!traduzido) {
+          frase.textContent = "O camelo te ama, meu amor. Estou muito feliz que você está bem.";
+          traduzido = true;
+        } else {
+          frase.textContent = "Η καμήλα σε αγαπά αγάπη μου, είμαι πολύ χαρούμενος που είσαι καλά";
+          traduzido = false;
+        }
+        frase.style.opacity = 1;
+      }, 600);
+    }
+  </script>
+</body>
+</html>
